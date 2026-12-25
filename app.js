@@ -1,5 +1,5 @@
 import { sleeveArt } from './sleeves.js?v=card-2';
-import { projects } from './projects.js?v=card-2';
+import { projects } from './projects.js?v=site-audio-1';
 
 const views = {
   studio: document.getElementById('studio'),
@@ -19,12 +19,11 @@ const sleeves = Array.from(document.querySelectorAll('[data-sleeve]'), button =>
 }));
 const playSleeve = document.getElementById('play-sleeve');
 const instruction = document.getElementById('record-instruction');
-const audio = document.getElementById('project-audio');
+const audio = document.getElementById('site-audio');
 const projectTitle = document.getElementById('project-title');
 const recordTitle = document.getElementById('record-title');
 const recordCover = playSleeve.querySelector('canvas');
-const playPause = document.getElementById('play-pause');
-const transport = document.querySelector('.transport');
+const playPause = document.getElementById('sound-toggle');
 const boards = document.getElementById('project-boards');
 const zoomBoards = document.getElementById('zoom-boards');
 const meter = document.getElementById('reading-meter');
@@ -41,17 +40,24 @@ let loadedProject;
 let progressFrame = 0;
 let coverFrame = 0;
 
-function syncPlayback() {
-  const isPlaying = !audio.paused && !audio.ended;
-  const label = isPlaying ? 'Pause music' : 'Play music';
-  playPause.setAttribute('aria-label', label);
-  playPause.title = label;
-  playPause.querySelector('.play-icon').toggleAttribute('hidden', isPlaying);
-  playPause.querySelector('.pause-icon').toggleAttribute('hidden', !isPlaying);
-}
-
-function startPlayback() {
-  if (audio.hasAttribute('src')) audio.play().catch(syncPlayback);
+// Set the site's audio src when the selected recording is supplied.
+if (audio.hasAttribute('src')) {
+  playPause.hidden = false;
+  audio.volume = 0.24;
+  const togglePlayback = () => audio.paused ? audio.play().catch(() => {}) : audio.pause();
+  const onFirstClick = event => {
+    if (!playPause.contains(event.target)) audio.play().catch(() => {});
+  };
+  document.addEventListener('click', onFirstClick, { once: true, capture: true });
+  playPause.addEventListener('click', togglePlayback);
+  for (const event of ['playing', 'pause', 'error']) {
+    audio.addEventListener(event, () => {
+      const label = audio.paused ? 'Play background music' : 'Pause background music';
+      playPause.setAttribute('aria-label', label);
+      playPause.title = label;
+      playPause.textContent = audio.paused ? 'Sound off' : 'Sound on';
+    });
+  }
 }
 
 function updateProgress() {
@@ -110,26 +116,7 @@ function updateSleeve(id, inDialog = false) {
   scene.dispatchEvent(new Event('desk-selection'));
 }
 
-function setTrack(id) {
-  const { track } = projects[id];
-  transport.hidden = !track;
-  if (!track) {
-    if (audio.hasAttribute('src')) {
-      audio.pause();
-      audio.removeAttribute('src');
-      audio.load();
-    }
-    return;
-  }
-  const source = 'assets/' + track;
-  if (audio.getAttribute('src') !== source) {
-    audio.src = source;
-    syncPlayback();
-  }
-}
-
 function loadProject(id, project) {
-  setTrack(id);
   if (loadedProject === id) return;
   loadedProject = id;
   projectTitle.textContent = project.title;
@@ -159,12 +146,7 @@ function renderRoute(moveFocus = true) {
   if (activeView === nextView) return;
 
   activeView = nextView;
-  if (!project) {
-    audio.pause();
-    audio.currentTime = 0;
-  } else {
-    loadProject(activeView, project);
-  }
+  if (project) loadProject(activeView, project);
   const drawerOpen = activeView === 'drawer';
   const atDesk = drawerOpen || activeView === 'studio';
   views.studio.hidden = !atDesk;
@@ -210,19 +192,15 @@ function delay(ms) {
   return new Promise(resolve => setTimeout(resolve, ms));
 }
 
-function dismissRecord(keepPlaying = false) {
+function dismissRecord(enteringProject = false) {
   transitionRun++;
-  if (!keepPlaying) {
-    audio.pause();
-    audio.currentTime = 0;
-  }
   recordDialog.close();
   recordDialog.classList.remove('spinning', 'departing');
   playSleeve.removeAttribute('aria-disabled');
-  instruction.textContent = 'Click the sleeve to play';
+  instruction.textContent = 'Click the sleeve to view the project';
   const returned = sleeves.find(({ id }) => id === selectedSleeve)?.button;
   updateSleeve();
-  if (!keepPlaying && activeView === 'drawer' && returned) {
+  if (!enteringProject && activeView === 'drawer' && returned) {
     requestAnimationFrame(() => {
       if (activeView === 'drawer' && !recordDialog.open) returned.focus({ preventScroll: true });
     });
@@ -262,9 +240,8 @@ for (const { button, id, cover } of sleeves) {
     recordDialog.style.setProperty('--rim', project.rim);
     recordTitle.textContent = project.title;
     recordCover.getContext('2d').drawImage(sleeveArt(id), 0, 0, recordCover.width, recordCover.height);
-    playSleeve.setAttribute('aria-label', project.track ? 'Slide out the record and play' : 'Slide out the record and view ' + project.title);
-    instruction.textContent = project.track ? 'Click the sleeve to play' : 'Click the sleeve to view the project';
-    setTrack(id);
+    playSleeve.setAttribute('aria-label', 'Slide out the record and view ' + project.title);
+    instruction.textContent = 'Click the sleeve to view the project';
     recordDialog.showModal();
     updateSleeve(id, true);
     playSleeve.focus({ preventScroll: true });
@@ -279,8 +256,7 @@ playSleeve.addEventListener('click', async () => {
   const run = ++transitionRun;
   playSleeve.setAttribute('aria-disabled', 'true');
   recordDialog.classList.add('spinning');
-  instruction.textContent = projects[id].track ? 'Now playing' : 'Opening project';
-  startPlayback();
+  instruction.textContent = 'Opening project';
 
   // Let the record come out and play before passing into the project.
   await delay(reducedMotion.matches ? 4300 : 5400);
@@ -291,16 +267,6 @@ playSleeve.addEventListener('click', async () => {
   }
   if (run === transitionRun) navigate(id);
 });
-
-playPause.addEventListener('click', () => {
-  if (audio.paused || audio.ended) startPlayback();
-  else audio.pause();
-});
-document.getElementById('previous').addEventListener('click', () => {
-  audio.currentTime = 0;
-  startPlayback();
-});
-for (const event of ['playing', 'pause', 'ended', 'error']) audio.addEventListener(event, syncPlayback);
 
 zoomBoards.addEventListener('click', () => {
   const zoomed = boards.classList.toggle('zoomed');

@@ -6,8 +6,8 @@
   <meta name="description" content="Selected work by Jiaqi Zhang.">
   <meta name="theme-color" content="#faf9f5">
   <title>Jiaqi Zhang</title>
-  <link rel="stylesheet" href="style.css?v=cv-1">
-  <script defer src="start.js?v=cv-1"></script>
+  <link rel="stylesheet" href="style.css?v=site-audio-1">
+  <script defer src="start.js?v=site-audio-1"></script>
 </head>
 <body>
   <svg class="paint-definitions" width="0" height="0" aria-hidden="true" focusable="false">
@@ -25,6 +25,7 @@
       <button id="work-nav" type="button" aria-current="page">Work</button>
       <button id="about-nav" type="button">About</button>
       <button id="cv-nav" type="button">CV</button>
+      <button id="sound-toggle" type="button" aria-label="Play background music" title="Play background music" hidden>Sound off</button>
     </nav>
   </header>
 
@@ -116,18 +117,6 @@
       <div class="player">
         <div class="player-inner">
           <button id="back-to-drawer" class="text-button" type="button">Back to drawer</button>
-          <div class="transport" role="group" aria-label="Playback controls">
-            <button class="icon-button" id="previous" type="button" aria-label="Restart track" title="Restart track">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5v14m12-14L8 12l10 7z"/></svg>
-            </button>
-            <button class="icon-button toggle" id="play-pause" type="button" aria-label="Play music" title="Play music">
-              <svg class="play-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l12 7-12 7z"/></svg>
-              <svg class="pause-icon" viewBox="0 0 24 24" aria-hidden="true" hidden><path d="M9 5v14m6-14v14"/></svg>
-            </button>
-            <button class="icon-button" id="next" type="button" aria-label="Next track unavailable" title="Next track unavailable" disabled>
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 5v14M6 5l10 7-10 7z"/></svg>
-            </button>
-          </div>
           <div class="reading">
             <div class="reading-label"><span id="reading-label">Reading progress</span><span id="reading-value" aria-hidden="true">0%</span></div>
             <div id="reading-meter" class="reading-meter" role="progressbar" aria-labelledby="reading-label" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div>
@@ -367,13 +356,13 @@
         <div class="record"></div>
       </div>
       <div class="tonearm" aria-hidden="true"></div>
-      <button class="floating-sleeve" id="play-sleeve" type="button" aria-label="Slide out the record and play" aria-describedby="record-instruction">
+      <button class="floating-sleeve" id="play-sleeve" type="button" aria-label="Slide out the record and view the project" aria-describedby="record-instruction">
         <canvas width="768" height="768" aria-hidden="true"></canvas>
       </button>
     </div>
     <h2 id="record-title" class="visually-hidden">In the Presence of Oak</h2>
-    <p id="record-instruction" class="visually-hidden" role="status">Click the sleeve to play</p>
+    <p id="record-instruction" class="visually-hidden" role="status">Click the sleeve to view the project</p>
   </dialog>
-  <audio id="project-audio" preload="auto"></audio>
+  <audio id="site-audio" loop preload="none"></audio>
 </body>
 </html>

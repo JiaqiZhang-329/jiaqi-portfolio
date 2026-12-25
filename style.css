@@ -614,15 +614,13 @@ body:has(dialog[open]) { overflow: hidden; }
 }
 .player-inner {
   display: grid;
-  grid-template-columns: max-content max-content minmax(90px, 1fr);
+  grid-template-columns: max-content minmax(0, 1fr);
   gap: clamp(12px, 3.5vw, 42px);
   align-items: center;
   width: min(100% - 2 * clamp(16px, 4vw, 56px), 1100px);
   margin: auto;
   padding: .62rem 0;
 }
-.transport { display: flex; align-items: center; gap: .1rem; }
-.player-inner:has(.transport[hidden]) { grid-template-columns: max-content minmax(0, 1fr); }
 .icon-button {
   display: grid;
   place-items: center;
@@ -823,7 +821,7 @@ body:has(dialog[open]) { overflow: hidden; }
   .drawer-open .desk-world { top: 42%; }
   .drawer-handle { width: 162px; }
   .case { font-size: 22px; }
-  .player-inner { gap: 9px; grid-template-columns: minmax(min-content, 84px) max-content minmax(78px, 1fr); }
+  .player-inner { gap: 9px; grid-template-columns: minmax(min-content, 84px) minmax(0, 1fr); }
   .icon-button { width: 36px; }
   .zoom-boards { display: block; margin: -9px auto 8px; text-decoration: underline; text-underline-offset: .34em; }
   .project-pages.zoomed { overflow: auto; }

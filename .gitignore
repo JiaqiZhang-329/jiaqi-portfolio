@@ -8,6 +8,7 @@
 !/assets/*.jpg
 !/assets/*.png
 !/assets/*.wav
+!/assets/*.mp3
 !/vendor/
 !/vendor/*.js
 !/vendor/three.LICENSE

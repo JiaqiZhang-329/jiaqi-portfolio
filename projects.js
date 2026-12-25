@@ -2,7 +2,6 @@ export const projects = {
   healing: {
     title: 'Paper Plane',
     color: '#d6cfe4',
-    track: 'healing-ambient.wav',
     spine: '#aba0bd',
     rim: '#e7e1ef',
     boardVersion: 'pdf-5',
@@ -19,7 +18,6 @@ export const projects = {
   oak: {
     title: 'In the Presence of Oak',
     color: '#9bc1b9',
-    track: 'oak-ambient.wav',
     spine: '#71968c',
     rim: '#c7dbd6',
     boardVersion: 'pdf-6',
