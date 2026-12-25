@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Selected work by Jiaqi Zhang.">
+  <meta name="theme-color" content="#faf9f5">
+  <title>Jiaqi Zhang</title>
+  <link rel="stylesheet" href="style.css?v=cv-1">
+  <script defer src="start.js?v=cv-1"></script>
+</head>
+<body>
+  <svg class="paint-definitions" width="0" height="0" aria-hidden="true" focusable="false">
+    <defs>
+      <filter id="prop-cutout" color-interpolation-filters="sRGB">
+        <feComponentTransfer>
+          <feFuncA type="linear" slope="3.3" intercept="-2.2"/>
+        </feComponentTransfer>
+      </filter>
+    </defs>
+  </svg>
+  <header class="site-header">
+    <a class="wordmark" href="./">Jiaqi（Jacquie）Zhang</a>
+    <nav aria-label="Site navigation">
+      <button id="work-nav" type="button" aria-current="page">Work</button>
+      <button id="about-nav" type="button">About</button>
+      <button id="cv-nav" type="button">CV</button>
+    </nav>
+  </header>
+
+  <main>
+    <section id="studio" class="studio" aria-labelledby="studio-title">
+      <h1 id="studio-title" class="greeting">Hello.</h1>
+      <div class="desk-scene">
+        <div class="desk-world">
+          <div class="desk-top" aria-hidden="true"></div>
+          <div class="desk-prop standing-prop camera-prop" aria-hidden="true"></div>
+          <div class="desk-prop standing-prop perfume-prop" aria-hidden="true"></div>
+          <div class="desk-prop angled-prop player-prop" aria-hidden="true">
+            <img class="prop-front" src="assets/prop-ipod-front.png" alt="">
+            <img class="prop-high" src="assets/prop-ipod-high.png" alt="">
+          </div>
+          <div class="desk-prop angled-prop notebook-prop" aria-hidden="true">
+            <img class="prop-front" src="assets/prop-notebook-front.png" alt="">
+            <img class="prop-high" src="assets/prop-notebook-high.png" alt="">
+          </div>
+          <div class="pens-prop" aria-hidden="true"><span class="muji-pen"></span><span class="zebra-pen"></span></div>
+          <div class="desk-prop angled-prop watercolor-prop" aria-hidden="true">
+            <img class="prop-front" src="assets/prop-watercolors-front.png" alt="">
+            <img class="prop-high" src="assets/prop-watercolors-high.png" alt="">
+          </div>
+          <div class="desk-prop angled-prop sunglasses-prop" aria-hidden="true">
+            <img class="prop-front" src="assets/prop-sunglasses-front.png" alt="">
+            <img class="prop-high" src="assets/prop-sunglasses-high.png" alt="">
+          </div>
+          <div class="desk-lip wood" aria-hidden="true"></div>
+          <div class="desk-side wood left-side" aria-hidden="true"></div>
+          <div class="desk-side wood right-side" aria-hidden="true"></div>
+          <div class="desk-leg wood left-leg" aria-hidden="true"></div>
+          <div class="desk-leg wood right-leg" aria-hidden="true"></div>
+          <div class="drawer-tray">
+            <div class="drawer-base wood" aria-hidden="true"></div>
+            <div class="wall wall-back wood" aria-hidden="true"></div>
+            <div class="wall wall-front wood" aria-hidden="true"></div>
+            <div class="wall wall-left wood" aria-hidden="true"></div>
+            <div class="wall wall-right wood" aria-hidden="true"></div>
+            <div class="wall wall-cross wood" aria-hidden="true"></div>
+            <div class="wall wall-divider first-divider wood" aria-hidden="true"></div>
+            <div class="wall wall-divider second-divider wood" aria-hidden="true"></div>
+            <ul id="drawer-collection" class="collection" aria-label="Selected projects" inert>
+              <li class="slot" style="--column: 0; --row: 0" aria-label="Paper Plane">
+                <div class="case project-sleeve" id="healing-cover" aria-hidden="true"></div>
+              </li>
+              <li class="slot" style="--column: 1; --row: 0" aria-label="Scentsory">
+                <div class="case project-sleeve" id="scentsory-cover" aria-hidden="true"></div>
+              </li>
+              <li class="slot" style="--column: 2; --row: 0" aria-label="In the Presence of Oak">
+                <div class="case project-sleeve" id="oak-cover" aria-hidden="true"></div>
+              </li>
+              <li class="slot" style="--column: 0; --row: 1" aria-label="Trailence">
+                <div class="case project-sleeve" id="trailence-cover" aria-hidden="true"></div>
+              </li>
+              <li class="slot" style="--column: 1; --row: 1" aria-label="InSync">
+                <div class="case project-sleeve" id="insync-cover" aria-hidden="true"></div>
+              </li>
+              <li class="slot" style="--column: 2; --row: 1" aria-label="CareFlow">
+                <div class="case project-sleeve" id="careflow-cover" aria-hidden="true"></div>
+              </li>
+            </ul>
+            <div class="drawer-fascia wood">
+              <button class="drawer-handle" id="open-drawer" type="button" aria-expanded="false" aria-controls="drawer-collection" aria-label="Open drawer">
+                <span class="handle-metal" aria-hidden="true"></span>
+              </button>
+            </div>
+          </div>
+        </div>
+        <button class="cover-target" id="lift-healing" type="button" data-sleeve="healing" aria-label="Lift Paper Plane" hidden></button>
+        <button class="cover-target" id="lift-scentsory" type="button" data-sleeve="scentsory" aria-label="Lift Scentsory" hidden></button>
+        <button class="cover-target" id="lift-oak" type="button" data-sleeve="oak" aria-label="Lift In the Presence of Oak" hidden></button>
+        <button class="cover-target" id="lift-trailence" type="button" data-sleeve="trailence" aria-label="Lift Trailence" hidden></button>
+        <button class="cover-target" id="lift-insync" type="button" data-sleeve="insync" aria-label="Lift InSync" hidden></button>
+        <button class="cover-target" id="lift-careflow" type="button" data-sleeve="careflow" aria-label="Lift CareFlow" hidden></button>
+        <div class="desk-orbit-controls" hidden>
+          <span id="desk-orbit-help" class="visually-hidden">Drag or use the arrow keys to rotate the desk.</span>
+          <svg class="orbit-gesture" viewBox="0 0 32 24" aria-hidden="true">
+            <path d="M12 9a4 4 0 0 1 8 0v6a4 4 0 0 1-8 0zm4-2v4M3 12h5m-3-2-2 2 2 2m24-2h-5m3-2 2 2-2 2"/>
+          </svg>
+          <button class="icon-button orbit-reset" type="button" aria-label="Reset view">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8a8 8 0 1 1-.7 7M5 4v4h4"/></svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section id="project" class="project-view" aria-labelledby="project-title" hidden>
+      <div class="player">
+        <div class="player-inner">
+          <button id="back-to-drawer" class="text-button" type="button">Back to drawer</button>
+          <div class="transport" role="group" aria-label="Playback controls">
+            <button class="icon-button" id="previous" type="button" aria-label="Restart track" title="Restart track">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5v14m12-14L8 12l10 7z"/></svg>
+            </button>
+            <button class="icon-button toggle" id="play-pause" type="button" aria-label="Play music" title="Play music">
+              <svg class="play-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l12 7-12 7z"/></svg>
+              <svg class="pause-icon" viewBox="0 0 24 24" aria-hidden="true" hidden><path d="M9 5v14m6-14v14"/></svg>
+            </button>
+            <button class="icon-button" id="next" type="button" aria-label="Next track unavailable" title="Next track unavailable" disabled>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 5v14M6 5l10 7-10 7z"/></svg>
+            </button>
+          </div>
+          <div class="reading">
+            <div class="reading-label"><span id="reading-label">Reading progress</span><span id="reading-value" aria-hidden="true">0%</span></div>
+            <div id="reading-meter" class="reading-meter" role="progressbar" aria-labelledby="reading-label" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div>
+          </div>
+        </div>
+      </div>
+      <div class="project-heading">
+        <h1 id="project-title" lang="en" tabindex="-1">In the Presence of Oak</h1>
+      </div>
+      <button id="zoom-boards" class="text-button zoom-boards" type="button" aria-expanded="false" aria-controls="project-boards">Enlarge boards</button>
+      <article id="project-boards" class="project-pages" aria-label="Project boards"></article>
+      <div class="project-end"><button id="bottom-back" class="text-button" type="button">Back to drawer</button></div>
+    </section>
+
+    <section id="about" class="view about" aria-labelledby="about-title" hidden>
+      <h1 id="about-title" tabindex="-1">Hi!</h1>
+      <img class="about-portrait" src="assets/jiaqi.png" alt="Jiaqi Zhang" width="897" height="1536" loading="lazy">
+      <div class="about-copy">
+        <p>I am an interdisciplinary designer guided by <strong>empathy, human sensibility, and curiosity about how we perceive and relate to ourselves, others, and the world around us.</strong></p>
+        <p>Working across <strong>tangible interaction, immersive media, and creative technology</strong>, I draw inspiration from <strong>subtle moments in everyday life, explore perspectives beyond my own, and translate these insights into meaningful experiences.</strong></p>
+        <p>My practice centers on <strong>relational well-being.</strong> I seek to explore how emerging technologies can <strong>enrich our capacity to feel, understand, and care, fostering deeper connections with ourselves, others, and the living world.</strong></p>
+        <button id="about-drawer" class="text-button" type="button">Explore my work</button>
+      </div>
+      <address class="about-contact">
+        <span>Contact</span>
+        <a href="mailto:jacquiezhjq@outlook.com">jacquiezhjq@outlook.com</a>
+        <a href="https://www.linkedin.com/in/jacquie-jiaqi-zhang-a02097382/" target="_blank" rel="noopener noreferrer">
+          LinkedIn
+          <svg aria-hidden="true" width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4">
+            <path d="M3 13 13 3M4 3h9v9"/>
+          </svg>
+        </a>
+      </address>
+    </section>
+
+    <section id="cv" class="view cv" aria-labelledby="cv-title" hidden>
+      <header class="cv-intro">
+        <h1 id="cv-title" tabindex="-1">Jiaqi Zhang</h1>
+        <address>
+          <span>Shanghai</span>
+          <a href="mailto:jacquiezhjq@outlook.com">jacquiezhjq@outlook.com</a>
+        </address>
+      </header>
+      <section class="cv-section">
+        <h2>Education</h2>
+        <div>
+          <div class="cv-entry">
+            <h3><span>ShanghaiTech University</span><span class="cv-meta">Shanghai, China</span></h3>
+            <p><span>Bachelor of Industrial Design (Track: Entertainment Design)</span><span class="cv-meta">Sept 2023 – Jun 2027 (Expected)</span></p>
+            <ul>
+              <li>Core Courses: Design Thinking, Gamified Integrated Design, Graphic Design, Introduction to Entertainment Design, Model Making, Calculus, Linear Algebra, Introduction to Information Science and Technology, Computer Programming, Human Behavioral Science: Fundamentals of Psychological Theories and Methods</li>
+            </ul>
+          </div>
+          <div class="cv-entry">
+            <h3><span>University of California, Berkeley</span><span class="cv-meta">Berkeley, USA</span></h3>
+            <p><span>Berkeley Global Access Program</span><span class="cv-meta">Aug 2025 – May 2026</span></p>
+            <ul>
+              <li>Core Courses: Theory and Practice of Tangible UI, Challenge Lab: Bioinspired Innovation, Special Topics in Innovation and Design, Industrial Design and Human Factors, Interface Aesthetics, Service Operations Design &amp; Analysis</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+      <section class="cv-section">
+        <h2>Featured Projects</h2>
+        <div>
+          <div class="cv-entry">
+            <h3>CareFlow: An AI-Assisted Patient–Physician Interaction System</h3>
+            <p><span>Independent Project</span><span class="cv-meta">Jun 2026 – Oct 2026</span></p>
+            <ul>
+              <li>Designed patient-facing and physician-facing interfaces integrating AI-generated summaries, personalized guidance, and workflow support</li>
+            </ul>
+          </div>
+          <div class="cv-entry">
+            <h3>Trailence: An AI-Assisted Search and Rescue System for Human–Canine Collaboration</h3>
+            <p><span>Group Project</span><span class="cv-meta">Jun 2026 – Oct 2026</span></p>
+            <ul>
+              <li>Explored technology-enabled design opportunities to enhance collaboration among search-and-rescue dogs and handlers through an integrated system of wearable sensors and digital interfaces</li>
+            </ul>
+          </div>
+          <div class="cv-entry">
+            <h3>Paper Plane: Special Controller Game</h3>
+            <p>Course Project: Gamified Integrated Design, ShanghaiTech University</p>
+            <p><span>Instructor: Zhexin Xu</span><span class="cv-meta">Feb 2025 – May 2025</span></p>
+            <ul>
+              <li>Independently designed game content, characters, and mechanics</li>
+              <li>3D printed a special controller paper plane model, integrating it with the game using Arduino and an IMU sensor</li>
+            </ul>
+          </div>
+          <div class="cv-entry">
+            <h3>InSync: Physical-Digital Product for Long-Distance Relationships</h3>
+            <p><span>Independent Project</span><span class="cv-meta">Aug 2025 – Feb 2026</span></p>
+            <ul>
+              <li>Designed a tangible social device integrating physical interaction and digital experience to enable more intuitive emotional communication between remote users and maintain their emotional connections</li>
+            </ul>
+          </div>
+          <div class="cv-entry">
+            <h3>In the Presence of Oak: Exploring Embodied More-than-Human Interaction in VR</h3>
+            <p><span>Independent Project</span><span class="cv-meta">Feb 2026 – Jul 2026</span></p>
+            <ul>
+              <li>Explored how immersive virtual environments can facilitate perspective-taking beyond human experience through embodied interaction</li>
+              <li>Designed and prototyped a VR ecosystem where users inhabit different species’ perspectives to examine how sensory differences shape perception and understanding of environments</li>
+            </ul>
+          </div>
+          <div class="cv-entry">
+            <h3>Scentsory: Interactive Installation</h3>
+            <p>Group Project, Art Thinking Workshop, ShanghaiTech University &amp; Ars Electronica Future Lab</p>
+            <p><span>Instructor: Hua Yang, Lyla Zhou, Peter Freudling</span><span class="cv-meta">Jun 2025 – Sept 2025</span></p>
+            <ul>
+              <li>Designed an interactive multisensory installation integrating gesture recognition, real-time visuals, and scent diffusion to explore immersive olfactory experiences</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+      <section class="cv-section">
+        <h2>Awards &amp; Exhibitions</h2>
+        <div>
+          <div class="cv-entry">
+            <h3><span>Trailence</span><span class="cv-meta">Dec 2026</span></h3>
+            <ul>
+              <li>Silver Award at the London Design Awards</li>
+            </ul>
+          </div>
+          <div class="cv-entry">
+            <h3><span>In the Presence of Oak</span><span class="cv-meta">Oct 2026</span></h3>
+            <ul>
+              <li>Silver Award at the MUSE Design Awards</li>
+            </ul>
+          </div>
+          <div class="cv-entry">
+            <h3><span>Paper Plane</span><span class="cv-meta">Oct 2025</span></h3>
+            <ul>
+              <li>Silver Award at the MUSE Design Awards</li>
+            </ul>
+          </div>
+          <div class="cv-entry">
+            <h3><span>Scentsory</span><span class="cv-meta">Oct 2025</span></h3>
+            <ul>
+              <li>Exhibited the installation at the 2025 Ars Electronica Festival as part of the Campus program</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+      <section class="cv-section">
+        <h2>Research</h2>
+        <div>
+          <div class="cv-entry">
+            <h3>“Which Paper Are They Talking About Now?” How AI-Generated Session Podcasts Represent Collections of Papers</h3>
+            <p>Accepted for inclusion at CHI 2027</p>
+            <p>Research Collaborator, University of California, Berkeley</p>
+            <p><span>Instructor: Kimiko Ryokai</span><span class="cv-meta">Jun 2026 – Sept 2026</span></p>
+            <ul>
+              <li>Collaborated with Ph.D. researchers to investigate how AI-generated session podcasts communicate collections of HCI research papers, focusing on accessibility, comprehension, and attribution challenges</li>
+              <li>Conducted interview transcription review, qualitative coding, and thematic synthesis; developed research diagrams and data visualizations to communicate study methods and findings</li>
+            </ul>
+          </div>
+          <div class="cv-entry">
+            <h3>More-than-Human Interaction Design Research</h3>
+            <p>Research Collaborator, University of California, Berkeley</p>
+            <p><span>Instructor: Kimiko Ryokai</span><span class="cv-meta">Jun 2026 – Present</span></p>
+            <ul>
+              <li>Collaborate with Ph.D. researchers on a research project exploring more-than-human perspectives and embodied interaction design to help people perceive relationships between humans and non-human entities</li>
+              <li>Design and iterate embodied interaction tools and participatory design activities, including perspective-taking prototypes, tracing methods, and experiential toolkits</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+      <section class="cv-section">
+        <h2>Internships</h2>
+        <div>
+          <div class="cv-entry">
+            <h3><span>Xiaohongshu (RedNote), Content Intern</span><span class="cv-meta">Aug 2026 – Oct 2026</span></h3>
+            <ul>
+              <li>Developed platform safety awareness content through campaign planning, visual design, and user-centered communication</li>
+            </ul>
+          </div>
+          <div class="cv-entry">
+            <h3><span>bilibili, UI Designer, Trading Center</span><span class="cv-meta">Jul 2025 – Aug 2025</span></h3>
+            <ul>
+              <li>Designed and refined UI components for the Membership Purchase homepage across mobile and desktop platforms</li>
+              <li>Created visual designs for creator merchandise product cards to support product presentation and merchandising.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+      <section class="cv-section">
+        <h2>School Activities</h2>
+        <div>
+          <div class="cv-entry">
+            <h3><span>School of Creativity and Art, Teaching Assistant</span><span class="cv-meta">Jul 2026 – Present</span></h3>
+            <ul>
+              <li>Provided instructors with course preparation, studio materials, and student support in two courses: Oil Painting and Mixed Media, Introduction to Modern Art</li>
+            </ul>
+          </div>
+          <div class="cv-entry">
+            <h3><span>Design Interaction Visual Lab (DIV), Lab Assistant</span><span class="cv-meta">Apr 2025 – Present</span></h3>
+            <ul>
+              <li>Assisted the lab instructor in organizing project information for the Ars Electronica Festival</li>
+              <li>Coordinated and conducted workshop activities for the Ars Electronica Festival Future Lab and ShanghaiTech</li>
+            </ul>
+          </div>
+          <div class="cv-entry">
+            <h3><span>Student Life and Rights Department, Student Union, Outstanding Member</span><span class="cv-meta">Sept 2023 – Sept 2024</span></h3>
+            <ul>
+              <li>Collected student needs and feedback on campus life, facilities, and services, and helped organize related campus activities such as the Masquerade Ball</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+      <section class="cv-section">
+        <h2>Skills</h2>
+        <div>
+          <div class="cv-entry">
+            <h3>Technical Skills:</h3>
+            <p><strong>Programming:</strong> Python, C#, C++</p>
+            <p><strong>Physical Computing:</strong> Arduino, IMU Sensors, Circuit Assembly, Soldering</p>
+            <p><strong>Digital Fabrication:</strong> 3D Printing, Laser Cutting</p>
+            <p><strong>Design &amp; Creative Tools:</strong> Figma, Rhino, Blender, Unity, Unreal Engine, Processing, Max/MSP, Adobe Creative Suite (Illustrator, Photoshop, Lightroom, InDesign)</p>
+          </div>
+          <div class="cv-entry">
+            <h3>Language Skills:</h3>
+            <ul>
+              <li>Chinese (Native), English (TOEFL: 106)</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+      <div class="cv-rail" aria-hidden="true"><div class="cv-thumb"></div></div>
+    </section>
+  </main>
+
+  <dialog id="record-dialog" class="record-dialog" aria-labelledby="record-title">
+    <button class="icon-button dialog-close" id="dismiss-record" type="button" aria-label="Back to drawer">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+    </button>
+    <div class="record-stage">
+      <div class="disc-travel" aria-hidden="true">
+        <div class="record"></div>
+      </div>
+      <div class="tonearm" aria-hidden="true"></div>
+      <button class="floating-sleeve" id="play-sleeve" type="button" aria-label="Slide out the record and play" aria-describedby="record-instruction">
+        <canvas width="768" height="768" aria-hidden="true"></canvas>
+      </button>
+    </div>
+    <h2 id="record-title" class="visually-hidden">In the Presence of Oak</h2>
+    <p id="record-instruction" class="visually-hidden" role="status">Click the sleeve to play</p>
+  </dialog>
+  <audio id="project-audio" preload="auto"></audio>
+</body>
+</html>

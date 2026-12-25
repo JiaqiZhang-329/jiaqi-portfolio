@@ -1,0 +1,14 @@
+*
+!/.gitignore
+!/.nojekyll
+!/index.html
+!/style.css
+!/*.js
+!/assets/
+!/assets/*.jpg
+!/assets/*.png
+!/assets/*.wav
+!/vendor/
+!/vendor/*.js
+!/vendor/three.LICENSE
+/local-preview.js
