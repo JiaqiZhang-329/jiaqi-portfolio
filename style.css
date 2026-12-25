@@ -493,7 +493,9 @@ body:has(dialog[open]) { overflow: hidden; }
   padding: 0 8px 12px;
 }
 .record-dialog[open] { animation: sleeve-in .53s var(--ease) both; }
-.record-dialog[open].departing { animation: record-exit .65s ease both; }
+@media (prefers-reduced-motion: no-preference) {
+  .record-dialog[open].spinning { animation: record-exit .2s ease 1.3s forwards; }
+}
 .record-dialog::backdrop { background: transparent; }
 @keyframes sleeve-in { from { opacity: 0; transform: translateY(22px) scale(.94); } }
 @keyframes record-exit { to { opacity: 0; transform: translateY(-6px) scale(.985); } }
@@ -520,7 +522,7 @@ body:has(dialog[open]) { overflow: hidden; }
   left: 50%;
   aspect-ratio: 1;
   transform: translate(-50%, -50%);
-  transition: transform 1.10s cubic-bezier(.22,.75,.28,1);
+  transition: transform .62s cubic-bezier(.22,.75,.28,1);
 }
 .floating-sleeve {
   z-index: 3;
@@ -575,7 +577,7 @@ body:has(dialog[open]) { overflow: hidden; }
   background: linear-gradient(90deg, #8c8f89, #fcfcf5 51%, #828981);
   box-shadow: 1px 3px 4px #29352f49;
   transform: rotate(10deg);
-  transition: opacity .48s ease .54s, transform .87s var(--ease) .43s;
+  transition: opacity .22s ease .3s, transform .42s var(--ease) .25s;
   pointer-events: none;
 }
 .tonearm::before, .tonearm::after {

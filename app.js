@@ -195,7 +195,7 @@ function delay(ms) {
 function dismissRecord(enteringProject = false) {
   transitionRun++;
   recordDialog.close();
-  recordDialog.classList.remove('spinning', 'departing');
+  recordDialog.classList.remove('spinning');
   playSleeve.removeAttribute('aria-disabled');
   instruction.textContent = 'Click the sleeve to view the project';
   const returned = sleeves.find(({ id }) => id === selectedSleeve)?.button;
@@ -258,13 +258,7 @@ playSleeve.addEventListener('click', async () => {
   recordDialog.classList.add('spinning');
   instruction.textContent = 'Opening project';
 
-  // Let the record come out and play before passing into the project.
-  await delay(reducedMotion.matches ? 4300 : 5400);
-  if (run !== transitionRun) return;
-  if (!reducedMotion.matches) {
-    recordDialog.classList.add('departing');
-    await delay(650);
-  }
+  await delay(1500);
   if (run === transitionRun) navigate(id);
 });
 
