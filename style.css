@@ -949,3 +949,17 @@ body:has(.record-dialog[open]) .desk-scene .tap-cue,
   .tap-cue::before { animation: none !important; opacity: .95; transform: translate(-50%, -50%) scale(.52); }
   .tap-cue::after { display: none; }
 }
+
+.selected-work { padding-block: clamp(26px, 4vw, 60px) clamp(48px, 7vw, 96px); }
+.work-intro { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; flex-wrap: wrap; border-bottom: 1px solid var(--rule); padding-bottom: 1rem; margin-bottom: clamp(20px, 3vw, 34px); }
+.work-intro h1 { font: 400 clamp(2.75rem, 5.5vw, 4.75rem)/1.05 var(--serif); letter-spacing: -.045em; margin: 0; }
+.work-intro a { font-size: .87rem; }
+.work-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(26px, 3vw, 42px) clamp(16px, 2.4vw, 30px); padding: 0; margin: 0; list-style: none; }
+.work-card { display: block; height: 100%; text-decoration: none; }
+.work-card img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; background: #eeeae2; }
+.work-card[href="#insync"] img, .work-card[href="#careflow"] img { object-position: right center; }
+.work-card h2 { font: 400 clamp(1.45rem, 2.35vw, 2rem)/1.13 var(--serif); letter-spacing: -.025em; margin: .68rem 0 .36rem; }
+.work-card:hover h2, .work-card:focus-visible h2 { text-decoration: underline; text-decoration-thickness: 1px; }
+.work-card p { margin: 0; font-size: .94rem; line-height: 1.48; color: var(--soft); }
+@media (max-width: 740px) { .work-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 520px) { .work-grid { grid-template-columns: 1fr; } }

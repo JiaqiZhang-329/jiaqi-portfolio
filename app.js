@@ -2,12 +2,15 @@ import { sleeveArt } from './sleeves.js?v=card-2';
 import { projects } from './projects.js?v=site-audio-1';
 
 const views = {
+  work: document.getElementById('selected-work'),
   studio: document.getElementById('studio'),
   project: document.getElementById('project'),
   about: document.getElementById('about'),
   cv: document.getElementById('cv'),
 };
 const workNav = document.getElementById('work-nav');
+const projectBackButtons = ['back-to-drawer', 'bottom-back'].map(id => document.getElementById(id));
+let projectReturn = 'work';
 const aboutNav = document.getElementById('about-nav');
 const cvNav = document.getElementById('cv-nav');
 const openDrawer = document.getElementById('open-drawer');
@@ -140,13 +143,18 @@ function loadProject(id, project) {
 function renderRoute(moveFocus = true) {
   const hash = location.hash.slice(1);
   const project = Object.hasOwn(projects, hash) ? projects[hash] : undefined;
-  const knownRoute = Boolean(project) || hash === 'drawer' || hash === 'about' || hash === 'cv';
+  const knownRoute = Boolean(project) || hash === 'work' || hash === 'drawer' || hash === 'about' || hash === 'cv';
   const nextView = knownRoute ? hash : 'studio';
   if (recordDialog.open) dismissRecord(Boolean(project && nextView === selectedSleeve));
   if (activeView === nextView) return;
 
   activeView = nextView;
-  if (project) loadProject(activeView, project);
+  if (project) {
+    projectReturn = history.state?.fromDrawer || (location.protocol === 'file:' && selectedSleeve === activeView) ? 'drawer' : 'work';
+    for (const button of projectBackButtons) button.textContent = projectReturn === 'drawer' ? 'Back to drawer' : 'Back to Selected Work';
+    loadProject(activeView, project);
+  }
+  views.work.hidden = activeView !== 'work';
   const drawerOpen = activeView === 'drawer';
   const atDesk = drawerOpen || activeView === 'studio';
   views.studio.hidden = !atDesk;
@@ -170,7 +178,7 @@ function renderRoute(moveFocus = true) {
   for (const id of Object.keys(projects)) {
     document.body.classList.toggle(id + '-theme', activeView === id);
   }
-  const title = project?.title || (activeView === 'cv' ? 'CV' : '');
+  const title = project?.title || (activeView === 'work' ? 'Selected Work' : activeView === 'cv' ? 'CV' : '');
   document.title = title ? title + ' · Jiaqi Zhang' : 'Jiaqi Zhang';
   window.scrollTo(0, 0);
   if (moveFocus) {
@@ -184,7 +192,7 @@ function navigate(name) {
   if (name === activeView) return;
   const hash = name === 'studio' ? '' : '#' + name;
   if (location.protocol === 'file:') location.hash = hash;
-  else history.pushState(null, '', hash || location.pathname + location.search);
+  else history.pushState({ fromDrawer: activeView === 'drawer' && Object.hasOwn(projects, name) }, '', hash || location.pathname + location.search);
   renderRoute();
 }
 
@@ -208,12 +216,11 @@ function dismissRecord(enteringProject = false) {
 }
 
 openDrawer.addEventListener('click', () => navigate(activeView === 'drawer' ? 'studio' : 'drawer'));
-workNav.addEventListener('click', () => navigate('drawer'));
+workNav.addEventListener('click', () => navigate('work'));
 aboutNav.addEventListener('click', () => navigate('about'));
 cvNav.addEventListener('click', () => navigate('cv'));
-for (const id of ['back-to-drawer', 'bottom-back', 'about-drawer']) {
-  document.getElementById(id).addEventListener('click', () => navigate('drawer'));
-}
+document.getElementById('about-drawer').addEventListener('click', () => navigate('work'));
+for (const button of projectBackButtons) button.addEventListener('click', () => navigate(projectReturn));
 
 document.getElementById('dismiss-record').addEventListener('click', () => dismissRecord());
 recordDialog.addEventListener('cancel', event => {
