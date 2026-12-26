@@ -216,7 +216,6 @@ function dismissRecord(enteringProject = false) {
 }
 
 openDrawer.addEventListener('click', () => navigate(activeView === 'drawer' ? 'studio' : 'drawer'));
-workNav.addEventListener('click', () => navigate('work'));
 aboutNav.addEventListener('click', () => navigate('about'));
 cvNav.addEventListener('click', () => navigate('cv'));
 document.getElementById('about-drawer').addEventListener('click', () => navigate('work'));
