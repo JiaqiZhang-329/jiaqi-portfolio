@@ -8,6 +8,7 @@ const views = {
   about: document.getElementById('about'),
   cv: document.getElementById('cv'),
 };
+const homeNav = document.getElementById('home-nav');
 const workNav = document.getElementById('work-nav');
 const projectBackButtons = ['back-to-drawer', 'bottom-back'].map(id => document.getElementById(id));
 let projectReturn = 'work';
@@ -169,8 +170,8 @@ function renderRoute(moveFocus = true) {
   scene.dispatchEvent(new Event('desk-view'));
   openDrawer.setAttribute('aria-expanded', String(drawerOpen));
   openDrawer.setAttribute('aria-label', drawerOpen ? 'Close drawer' : 'Open drawer');
-  const currentNav = activeView === 'cv' ? cvNav : activeView === 'about' ? aboutNav : workNav;
-  for (const item of [workNav, aboutNav, cvNav]) {
+  const currentNav = atDesk ? homeNav : activeView === 'cv' ? cvNav : activeView === 'about' ? aboutNav : workNav;
+  for (const item of [homeNav, workNav, aboutNav, cvNav]) {
     if (item === currentNav) item.setAttribute('aria-current', 'page');
     else item.removeAttribute('aria-current');
   }
